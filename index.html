@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite | Isaac Faz 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "canvas-confetti": "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.module.mjs"
+        }
+      }
+    </script>
+</head>
+<body>
+
+    <!-- Tela Inicial -->
+    <div id="splash-screen">
+        <div class="content">
+            <h1>Um convite especial para você!</h1>
+            <img src="simba.png" alt="Simba Bebê" class="simba-splash">
+            <button id="open-invitation">Clique para abrir</button>
+        </div>
+    </div>
+
+    <!-- Convite Principal -->
+    <main id="invitation-card" class="hidden">
+        <img src="leaf-left.png" class="leaf leaf-left" alt="Folha tropical">
+        <img src="leaf-right.png" class="leaf leaf-right" alt="Folha tropical">
+
+        <header>
+            <p>Você está convidado para a festa de</p>
+            <h1>1 aninho do Isaac</h1>
+        </header>
+
+        <img src="simba.png" alt="Simba" class="simba-main">
+
+        <section class="details">
+            <p>
+                <span class="icon">📅</span>
+                <strong>Data:</strong> 28 de Fevereiro de 2026
+            </p>
+            <p>
+                <span class="icon">⏰</span>
+                <strong>Horário:</strong> 19:00
+            </p>
+            <p>
+                <span class="icon">📍</span>
+                <strong>Local:</strong> Salão Simão kis<br>
+                <small>R. Gonçalves Gato, 29 - Centro, Belford Roxo - RJ</small>
+            </p>
+        </section>
+
+        <img src="timon-pumbaa.png" alt="Timon e Pumbaa" class="timon-pumbaa">
+
+        <section class="actions">
+            <button id="confirm-presence-btn">✓ Confirmar Presença</button>
+            <button id="cannot-go-btn">✕ Não poderei ir</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=R.+Gonçalves+Gato,+29+-+Centro,+Belford+Roxo+-+RJ" target="_blank" class="map-button">
+                Ver no mapa
+            </a>
+        </section>
+
+        <footer>
+            <p>É indispensável a confirmação da presença até o dia 10/02/2026.</p>
+        </footer>
+        
+        <div id="admin-icon">👑</div>
+        <div id="mute-btn">🔊</div>
+    </main>
+
+    <!-- Modal de Confirmação -->
+    <div id="confirm-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>Confirmar Presença</h2>
+            <p>Que legal! Para confirmar, por favor, preencha abaixo:</p>
+            <form id="confirm-form">
+                <input type="text" id="guest-name" placeholder="Seu nome completo" required>
+                <label for="guest-count">Total de convidados (contando com você):</label>
+                <input type="number" id="guest-count" min="1" value="1" required>
+                <button type="submit">Confirmar</button>
+                <button type="button" class="close-modal-btn">Fechar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Ausência -->
+    <div id="cannot-go-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>Que pena!</h2>
+            <p>Sentiremos sua falta! Por favor, deixe seu nome para sabermos.</p>
+            <form id="cannot-go-form">
+                <input type="text" id="absent-name" placeholder="Seu nome completo" required>
+                <button type="submit">Enviar</button>
+                <button type="button" class="close-modal-btn">Fechar</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal de Senha Admin -->
+    <div id="admin-password-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>Acesso Restrito</h2>
+            <p>Digite a senha para ver a lista de convidados.</p>
+            <form id="admin-password-form">
+                <input type="password" id="admin-password" placeholder="Senha" required>
+                <button type="submit">Entrar</button>
+                <button type="button" class="close-modal-btn">Fechar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Painel Administrativo -->
+    <div id="admin-panel" class="modal-overlay hidden">
+        <div class="modal-content admin-view">
+            <button class="close-modal-btn" id="close-admin-panel">✕</button>
+            <h2>Painel Administrativo</h2>
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="confirmed">Confirmados</button>
+                <button class="tab-btn" data-tab="absent">Ausentes</button>
+            </div>
+            <div id="admin-content">
+                <!-- Conteúdo das abas será gerado pelo JS -->
+            </div>
+            <div class="admin-actions">
+                <button id="print-list-btn">Imprimir Lista</button>
+                <button id="export-whatsapp-btn">Exportar para WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop src="rei-leao.mp3"></audio>
+    <audio id="click-sound" src="click.mp3"></audio>
+    <audio id="confirm-sound" src="confirm.mp3"></audio>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
